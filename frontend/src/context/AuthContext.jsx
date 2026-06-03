@@ -43,7 +43,7 @@ export function AuthProvider({ children }) {
   }, [])
 
   const register = useCallback(async (name, email, password, role = 'member') => {
-    const { data } = await axios.post(`${BASE_URL}/auth/register`, {
+    const { data } = await axios.post(`${BASE_URL}/auth`, {
       name,
       email,
       password,

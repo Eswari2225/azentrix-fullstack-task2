@@ -36,14 +36,14 @@ api.interceptors.response.use(
 export const authAPI = {
   login: (email, password) => api.post('/auth/login', { email, password }),
   register: (name, email, password, role) =>
-    api.post('/auth/register', { name, email, password, role }),
+    // Backend registers on POST /api/auth/
+    api.post('/auth', { name, email, password, role }),
   me: () => api.get('/auth/me'),
 }
 
 // ── Task API ───────────────────────────────────────────────────────
 export const taskAPI = {
   getAll: (params) => api.get('/tasks', { params }),
-  getById: (id) => api.get(`/tasks/${id}`),
   create: (data) => api.post('/tasks', data),
   update: (id, data) => api.put(`/tasks/${id}`, data),
   delete: (id) => api.delete(`/tasks/${id}`),
@@ -53,11 +53,8 @@ export const taskAPI = {
 // ── User API ───────────────────────────────────────────────────────
 export const userAPI = {
   getAll: (params) => api.get('/users', { params }),
-  getById: (id) => api.get(`/users/${id}`),
   create: (data) => api.post('/users', data),
-  update: (id, data) => api.put(`/users/${id}`, data),
   delete: (id) => api.delete(`/users/${id}`),
-  getStats: () => api.get('/users/stats'),
 }
 
 export default api

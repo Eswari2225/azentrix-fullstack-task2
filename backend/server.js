@@ -39,7 +39,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/tasks', taskRoutes);
 
 // Health check
-app.get('/health', (_req, res) => res.json({ status: 'ok', timestamp: new Date().toISOString() }));
+app.get('/api/health', (_req, res) => res.json({ status: 'ok', timestamp: new Date().toISOString() }));
 
 // 404 handler
 app.use((_req, res) => {
@@ -100,7 +100,11 @@ initSocket(io);
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
-  await connectDB();
+  const dbConnected = await connectDB();
+  if (!dbConnected) {
+    console.warn('⚠️  Server started without a database connection. Expect limited functionality until the DB is available.');
+  }
+
   server.listen(PORT, () => {
     console.log(`🚀 Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
   });
